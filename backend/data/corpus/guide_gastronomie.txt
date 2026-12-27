@@ -1,0 +1,10 @@
+destination: Maroc
+theme: gastronomie
+public: tous
+saison: toute
+date_maj: 2026-12-26
+source: rédigé pour MarZeitrip (indicatif, à vérifier)
+
+## Spécialités marocaines
+Tajines, couscous (souvent le vendredi), pastilla (spécialité de Fès), harira, msemen et thé à la menthe.
+Conseil : signaler les allergies et choisir des étals fréquentés.

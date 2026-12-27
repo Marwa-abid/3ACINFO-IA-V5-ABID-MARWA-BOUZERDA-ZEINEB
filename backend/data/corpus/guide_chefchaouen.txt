@@ -1,0 +1,21 @@
+destination: Chefchaouen
+theme: destination, photographie, nature
+public: tous
+saison: printemps, automne
+date_maj: 2026-12-26
+source: rédigé pour MarZeitrip (indicatif, à vérifier)
+
+## Médina : place Outa el Hammam et kasbah
+Place centrale bordée de cafés ; la kasbah abrite un jardin et un petit musée.
+Durée de visite : 1 h 30.
+Conseil : la place est l'endroit le plus facile d'accès ; les ruelles voisines ont des marches.
+
+## Ras el-Ma
+Source à la sortie est de la médina, avec lavoirs et terrasses.
+Durée de visite : 45 min.
+Conseil : accès plus aisé par le bas de la médina.
+
+## Mosquée espagnole (colline)
+Point de vue sur la ville bleue au coucher du soleil.
+Durée : 1 h 30 aller-retour.
+Conseil : montée raide, à éviter pour une personne qui marche difficilement.

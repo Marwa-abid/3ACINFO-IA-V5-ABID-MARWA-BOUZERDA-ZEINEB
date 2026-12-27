@@ -1,0 +1,10 @@
+destination: générale
+theme: sécurité
+public: tous
+saison: toute
+date_maj: 2026-12-26
+source: rédigé pour MarZeitrip (indicatif, à vérifier)
+
+## Conseils de sécurité
+Garder une copie des documents, surveiller ses affaires dans les lieux fréquentés, convenir du prix d'une course avant de partir.
+En cas d'urgence au Maroc : police 19 en ville, gendarmerie 177, protection civile 15. En Europe : 112. Vérifier les numéros sur place.

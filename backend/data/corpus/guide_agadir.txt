@@ -1,0 +1,21 @@
+destination: Agadir
+theme: destination, plage, détente
+public: tous
+saison: toute
+date_maj: 2026-12-26
+source: rédigé pour MarZeitrip (indicatif, à vérifier)
+
+## Front de mer : corniche et plage
+Longue promenade aménagée le long de la plage.
+Durée : 2 h.
+Conseil : plat, convient à la mobilité réduite et aux familles.
+
+## Souk El Had
+Grand marché couvert : épices, argan, artisanat.
+Durée de visite : 2 h.
+Conseil : fermé en général le lundi, à vérifier.
+
+## Agadir Oufella (kasbah)
+Ancienne citadelle sur la colline, accessible notamment en téléphérique.
+Durée : 2 h.
+Conseil : panorama sur la baie ; sol irrégulier au sommet.
