@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 class RegisterIn(BaseModel):
     email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=190)
     full_name: str = Field(min_length=2, max_length=120)
-    password: str = Field(min_length=8, max_length=72)
+    password: str = Field(min_length=4, max_length=72)
 
 
 class UserAdminIn(BaseModel):

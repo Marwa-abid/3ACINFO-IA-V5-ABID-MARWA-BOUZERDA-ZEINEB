@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 import threading
+from functools import lru_cache
 from pathlib import Path
 
 import faiss
@@ -19,6 +20,49 @@ META_KEYS = ("destination", "theme", "public", "saison", "date_maj", "source")
 MAX_CHARS = 1500
 MOROCCO = {"fes", "marrakech", "tanger", "agadir", "chefchaouen", "rabat", "casablanca", "essaouira", "meknes"}
 _lock = threading.Lock()
+_INDEX_CACHE: dict[str, object] = {}
+_EMBEDDER_CACHE: dict[tuple[str, str], object] = {}
+
+
+def _chunk_text_for_embed(c: dict) -> str:
+    return f"{c['destination']} - {c['section']}\n{c['text']}"
+
+
+def _get_embedder(model_name: str, api_key: str):
+    key = (model_name, api_key)
+    model = _EMBEDDER_CACHE.get(key)
+    if model is None:
+        from langchain_google_genai import GoogleGenerativeAIEmbeddings
+
+        model = GoogleGenerativeAIEmbeddings(model=model_name, google_api_key=api_key)
+        _EMBEDDER_CACHE[key] = model
+    return model
+
+
+@lru_cache(maxsize=128)
+def _cached_query_vector(query_text: str, provider: str, model_name: str, api_key: str) -> bytes:
+    if provider == "local":
+        vectors = _local_embed([query_text])
+    else:
+        model = _get_embedder(model_name, api_key)
+        vectors = np.array([model.embed_query(query_text)], dtype="float32")
+    faiss.normalize_L2(vectors)
+    return vectors.tobytes()
+
+
+def _load_index_cached() -> tuple[dict, object]:
+    index_file = settings.storage_dir / "index.faiss"
+    chunks_file = settings.storage_dir / "chunks.json"
+    if not index_file.exists() or not chunks_file.exists():
+        raise RuntimeError("Index absent : lancez « python -m scripts.build_index ».")
+    sig = (str(index_file), index_file.stat().st_mtime_ns, chunks_file.stat().st_mtime_ns)
+    if _INDEX_CACHE.get("sig") == sig:
+        return _INDEX_CACHE["data"], _INDEX_CACHE["index"]
+    data = json.loads(chunks_file.read_text(encoding="utf-8"))
+    index = faiss.deserialize_index(np.frombuffer(index_file.read_bytes(), dtype="uint8"))
+    _INDEX_CACHE.clear()
+    _INDEX_CACHE.update({"sig": sig, "data": data, "index": index})
+    return data, index
 
 
 def upload_dir() -> Path:
@@ -83,12 +127,15 @@ def _local_embed(texts: list[str]) -> np.ndarray:
 
 
 def embed(texts: list[str], query: bool = False) -> np.ndarray:
+    if query and len(texts) == 1:
+        raw_bytes = _cached_query_vector(
+            texts[0], settings.embeddings_provider, settings.embedding_model, settings.google_api_key
+        )
+        return np.frombuffer(raw_bytes, dtype="float32").reshape(1, -1).copy()
     if settings.embeddings_provider == "local":
         vectors = _local_embed(texts)
     else:
-        from langchain_google_genai import GoogleGenerativeAIEmbeddings
-
-        model = GoogleGenerativeAIEmbeddings(model=settings.embedding_model, google_api_key=settings.google_api_key)
+        model = _get_embedder(settings.embedding_model, settings.google_api_key)
         raw = [model.embed_query(texts[0])] if query else model.embed_documents(texts)
         vectors = np.array(raw, dtype="float32")
     faiss.normalize_L2(vectors)
@@ -104,7 +151,7 @@ def all_files() -> list[Path]:
 
 
 def build_index() -> list[dict]:
-    """Reconstruit tout l'index. Renvoie la liste des documents et leurs métadonnées."""
+    """Reconstruit tout l'index. Réutilise les vecteurs inchangés pour garder l'ajout de document rapide."""
     with _lock:
         documents, chunks = [], []
         for path in all_files():
@@ -113,25 +160,50 @@ def build_index() -> list[dict]:
             chunks.extend(parts)
         if not chunks:
             raise RuntimeError("Aucun document à indexer.")
-        vectors = embed([f"{c['destination']} - {c['section']}\n{c['text']}" for c in chunks])
+
+        reuse_vectors: dict[str, np.ndarray] = {}
+        index_file = settings.storage_dir / "index.faiss"
+        chunks_file = settings.storage_dir / "chunks.json"
+        if index_file.exists() and chunks_file.exists():
+            try:
+                old_data = json.loads(chunks_file.read_text(encoding="utf-8"))
+                if (old_data.get("provider") == settings.embeddings_provider
+                        and old_data.get("model", settings.embedding_model) == settings.embedding_model):
+                    old_index = faiss.deserialize_index(np.frombuffer(index_file.read_bytes(), dtype="uint8"))
+                    old_chunks = old_data.get("chunks", [])
+                    if old_index.ntotal == len(old_chunks):
+                        for i, oc in enumerate(old_chunks):
+                            reuse_vectors[_chunk_text_for_embed(oc)] = old_index.reconstruct(i)
+            except Exception:
+                reuse_vectors.clear()
+
+        texts = [_chunk_text_for_embed(c) for c in chunks]
+        missing_idx = [i for i, t in enumerate(texts) if t not in reuse_vectors]
+        if missing_idx:
+            new_vecs = embed([texts[i] for i in missing_idx])
+            for pos, i in enumerate(missing_idx):
+                reuse_vectors[texts[i]] = new_vecs[pos]
+
+        vectors = np.vstack([reuse_vectors[t] for t in texts]).astype("float32")
         index = faiss.IndexFlatIP(vectors.shape[1])
         index.add(vectors)
         settings.storage_dir.mkdir(parents=True, exist_ok=True)
         # Sérialisation en mémoire : faiss.write_index échoue sur les chemins Windows accentués.
-        (settings.storage_dir / "index.faiss").write_bytes(faiss.serialize_index(index).tobytes())
-        (settings.storage_dir / "chunks.json").write_text(
-            json.dumps({"provider": settings.embeddings_provider, "chunks": chunks}, ensure_ascii=False),
+        index_file.write_bytes(faiss.serialize_index(index).tobytes())
+        chunks_file.write_text(
+            json.dumps({
+                "provider": settings.embeddings_provider,
+                "model": settings.embedding_model,
+                "chunks": chunks,
+            }, ensure_ascii=False),
             encoding="utf-8")
+        _INDEX_CACHE.clear()
         return documents
 
 
 def search(query: str, destination: str | None = None, k: int = 5) -> list[dict]:
-    index_file = settings.storage_dir / "index.faiss"
-    if not index_file.exists():
-        raise RuntimeError("Index absent : lancez « python -m scripts.build_index ».")
     with _lock:
-        data = json.loads((settings.storage_dir / "chunks.json").read_text(encoding="utf-8"))
-        index = faiss.deserialize_index(np.frombuffer(index_file.read_bytes(), dtype="uint8"))
+        data, index = _load_index_cached()
     if data["provider"] != settings.embeddings_provider:
         raise RuntimeError("Le fournisseur d'embeddings a changé : reconstruisez l'index.")
     chunks = data["chunks"]

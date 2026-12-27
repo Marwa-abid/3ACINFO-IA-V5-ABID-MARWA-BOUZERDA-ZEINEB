@@ -66,6 +66,11 @@ def database(_: Request, e: SQLAlchemyError):
     return error(503, "base_indisponible", "La base de données est indisponible ou a refusé l'opération.")
 
 
+@app.get("/", tags=["système"])
+def root():
+    return {"status": "ok", "service": "MarZeitrip API", "docs": "/docs", "health": "/health"}
+
+
 @app.get("/health", tags=["système"])
 def health():
     return {"status": "ok"}

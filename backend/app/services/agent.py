@@ -178,6 +178,9 @@ def language_for_conversation(db: Session, conversation_id: int) -> str:
     return conversation_language("", list(reversed(rows)))
 
 
+_LLM_CACHE: dict[tuple[str, str], object] = {}
+
+
 def get_llm():
     if not settings.google_api_key:
         raise BusinessError(
@@ -186,15 +189,22 @@ def get_llm():
             503
         )
 
+    key = (settings.gemini_model, settings.google_api_key)
+    cached = _LLM_CACHE.get(key)
+    if cached is not None:
+        return cached
+
     from langchain_google_genai import ChatGoogleGenerativeAI
 
-    return ChatGoogleGenerativeAI(
+    llm = ChatGoogleGenerativeAI(
         model=settings.gemini_model,
         google_api_key=settings.google_api_key,
-        max_retries=3,
-        timeout=120,
+        max_retries=1,
+        timeout=45,
         temperature=0.2
     )
+    _LLM_CACHE[key] = llm
+    return llm
 
 @asynccontextmanager
 async def mcp_tools(user_id: int):

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 from fastapi.security import OAuth2PasswordRequestForm
-from sqlalchemy import func, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -30,9 +30,18 @@ def register(body: RegisterIn, db: Session = Depends(get_db)):
 
 @router.post("/auth/login", tags=["auth"])
 def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    user = db.scalar(select(User).where(User.email == form.username.lower()))
+    ident = form.username.strip().lower()
+    if "@" in ident:
+        user = db.scalar(select(User).where(User.email == ident))
+    else:
+        candidates = list(db.scalars(select(User).where(
+            or_(User.email.like(f"{ident}@%"), func.lower(User.full_name) == ident)
+        ).order_by(User.id)))
+        user = next((u for u in candidates if u.active and check_password(form.password, u.password_hash)), None)
+        if user is None and candidates:
+            user = candidates[0]
     if not user or not user.active or not check_password(form.password, user.password_hash):
-        raise BusinessError("identifiants_invalides", "E-mail ou mot de passe incorrect.", 401)
+        raise BusinessError("identifiants_invalides", "Identifiant ou mot de passe incorrect.", 401)
     return {"access_token": create_token(user), "token_type": "bearer", "user": public(user)}
 
 
