@@ -26,19 +26,7 @@ export const Plane = ({ className = '' }) => (
 );
 
 export const BrandMark = ({ className = 'logo' }) => (
-  <svg className={className} viewBox="0 0 48 48" aria-hidden="true">
-    <defs>
-      <linearGradient id="mz-globe" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#38bdf8" />
-        <stop offset="55%" stopColor="#0284c7" />
-        <stop offset="100%" stopColor="#0f172a" />
-      </linearGradient>
-    </defs>
-    <circle cx="24" cy="24" r="19" fill="url(#mz-globe)" />
-    <ellipse cx="24" cy="24" rx="19" ry="7.5" fill="none" stroke="#bae6fd" strokeOpacity="0.45" strokeWidth="1.4" transform="rotate(-18 24 24)" />
-    <path d="M10 28c6-10 20-15 30-11" fill="none" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" />
-    <path fill="#ffffff" d="M37 15l-9 2.5 3 2.8-5.5 5.2 2.2 1.8 5.2-5 2.5 3.2z" />
-  </svg>
+  <img className={className} src="/design/logo.svg" alt="" />
 );
 
 export const State = ({ q, empty }) => {

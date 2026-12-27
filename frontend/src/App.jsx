@@ -10,6 +10,8 @@ import {
   Lock,
   LogOut,
   Mail,
+  Moon,
+  Sun,
   Sparkles,
   User as UserIcon,
 } from 'lucide-react';
@@ -37,6 +39,20 @@ const NAV_ICONS = {
 function capitalize(str) {
   const s = (str || '').trim();
   return s ? s[0].toUpperCase() + s.slice(1) : 'Voyageur';
+}
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState(() => localStorage.getItem('mz_theme') || 'light');
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('mz_theme', theme);
+  }, [theme]);
+  return (
+    <button type="button" className="theme" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+      {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+      <span>{theme === 'dark' ? 'Mode clair' : 'Mode sombre'}</span>
+    </button>
+  );
 }
 
 function Login({ done }) {
@@ -81,7 +97,8 @@ function Login({ done }) {
 
   return (
     <main className="login-shell">
-      <div className="login-sky-glow" aria-hidden="true" />
+      <ThemeToggle />
+      <img src="/design/plane.webp" alt="" className="login-plane" />
       <div className="login-stars" aria-hidden="true" />
 
       <section className="login-stage">
@@ -95,7 +112,7 @@ function Login({ done }) {
           </div>
 
           <div className="login-globe-box">
-            <Globe3D size={370} showHint={false} />
+            <Globe3D size={300} showHint={false} />
           </div>
 
           <div className="login-headline">
@@ -304,6 +321,7 @@ export default function App() {
         </div>
 
         <div className="sidebar-foot">
+          <ThemeToggle />
           <div className="side-user">
             <span className="side-avatar">{user.full_name?.[0]?.toUpperCase() || 'M'}</span>
             <div>
@@ -324,7 +342,7 @@ export default function App() {
         </div>
       </aside>
 
-      <main key={tab} className="main-canvas">
+      <main key={tab} className={`main-canvas page-${tab.split(' ')[0].toLowerCase()}`}>
         {renderPage()}
       </main>
     </div>
