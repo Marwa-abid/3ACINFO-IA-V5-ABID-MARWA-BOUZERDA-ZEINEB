@@ -1,71 +1,86 @@
-# 🌍 SAFARNOVA — Intelligent Travel Planner
+# 🌍 SAFARNOVA
+### Intelligent Travel Planner — Backend Engineering
 
-### Backend Development & AI Engineering
+**✈️ Plan. Discover. Experience.**
 
-\<p align="center">
-&#x20; \*\*✈️ Plan. Discover. Experience.\*\*
+An intelligent backend powering personalized travel planning, AI-driven recommendations and automated travel services.
 
-An intelligent backend powering personalized travel planning.
-
-\</p>
-
-\<p align="center">
-&#x20; ![Python]\([https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge\&logo=python\&logoColor=white))
-&#x20; ![FastAPI]\([https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge\&logo=fastapi\&logoColor=white))
-&#x20; ![LangChain]\([https://img.shields.io/badge/LangChain-AI-1C3C3C?style=for-the-badge](https://img.shields.io/badge/LangChain-AI-1C3C3C?style=for-the-badge))
-&#x20; ![RAG]\([https://img.shields.io/badge/RAG-Enabled-8A2BE2?style=for-the-badge](https://img.shields.io/badge/RAG-Enabled-8A2BE2?style=for-the-badge))
-&#x20; ![MCP]\([https://img.shields.io/badge/MCP-Integrated-FF8C00?style=for-the-badge](https://img.shields.io/badge/MCP-Integrated-FF8C00?style=for-the-badge))
-\</p>
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-AI-1C3C3C?style=flat-square)
+![RAG](https://img.shields.io/badge/RAG-Enabled-8A2BE2?style=flat-square)
+![MCP](https://img.shields.io/badge/MCP-Integrated-FF8C00?style=flat-square)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector%20Database-5B4BDB?style=flat-square)
+![Brevo](https://img.shields.io/badge/Brevo-Email%20Service-0B996E?style=flat-square)
 
 ---
 
-## 📌 1. Backend Project Overview
+## 📑 Table of Contents
 
-**Safarnova** is an intelligent travel-planning application developed as part of the Applied Artificial Intelligence project at Mundiapolis University.
+- [1. Project Overview](#-1-project-overview)
+- [2. Backend Scope](#-2-backend-scope)
+- [3. Core Functionalities](#-3-core-functionalities)
+- [4. Additional Features](#-4-additional-features-beyond-the-initial-requirements)
+- [5. Technical Architecture](#-5-technical-architecture)
+- [6. Technologies](#-6-technologies-used)
+- [7. Backend Structure](#-7-backend-project-structure)
+- [8. Installation and Configuration](#-8-installation--configuration)
+- [9. Running the Backend](#-9-running-the-backend)
+- [10. Automated Testing](#-10-automated-testing)
+- [11. Security and Reliability](#-11-security--reliability)
+- [12. Technical Documentation](#-12-technical-documentation)
+- [13. Backend Contributions](#-13-backend-contributions)
 
-This repository documents the **Backend implementation**: the API, business logic, database, AI services, RAG pipeline, MCP integration, and additional services developed to extend the application's capabilities.
+---
 
-The backend is designed to process travel requests, retrieve relevant information, coordinate AI tools, manage reservations, calculate budgets, and handle user-related operations.
+## 🌍 1. Project Overview
+
+**Safarnova** is an intelligent travel-planning application developed as part of the Applied Artificial Intelligence project at **Mundiapolis University**.
+
+This repository documents the backend implementation, including the REST API, business logic, database, AI services, RAG pipeline, MCP integration and additional services developed to extend the application's capabilities.
+
+The backend processes travel requests, retrieves relevant information, coordinates AI tools, manages reservations, calculates budgets and handles user-related operations.
 
 ### 🎯 Main Objectives
 
-- Develop a structured and reliable REST API.
-- Integrate an AI travel assistant.
+- Build a structured and reliable REST API.
+- Integrate an AI-powered travel assistant.
 - Implement a Retrieval-Augmented Generation (RAG) pipeline.
 - Develop a custom MCP server.
 - Manage travel-related business operations.
-- Secure user data and reservation operations.
-- Extend the application with additional automated services.
+- Protect user data and reservation operations.
+- Extend the application with automated services and external integrations.
 
-**Academic context:** Mundiapolis University — 3ACINFO
-**Project version:** V5
+> **Academic context:** Mundiapolis University — 3ACINFO  
+> **Project version:** V5
 
 ---
 
 ## 🧩 2. Backend Scope
 
-This documentation focuses exclusively on the Backend.
+This documentation focuses exclusively on the **Backend**.
 
-It describes the technical implementation, the functionalities developed, the additional features introduced beyond the initial project requirements, and the technologies used.
+It covers the technical implementation, the main project functionalities, the additional features developed beyond the initial requirements and the technologies used.
 
-### 🔧 Backend Responsibilities
+### Backend Responsibilities
 
-- REST API development with FastAPI.
-- User authentication and access control.
-- Database design and persistence.
-- AI agent integration and orchestration.
-- RAG document retrieval.
-- Custom MCP server and tool integration.
-- Destination, itinerary and budget management.
-- Reservation management and validation.
-- In-app notification management.
-- Transactional email delivery.
-- Automatic travel reminders.
-- Destination image retrieval.
+| Area | Responsibilities |
+|---|---|
+| API | REST endpoints and request handling with FastAPI |
+| Authentication | User authentication and access control |
+| Database | Data models, persistence and database operations |
+| AI | Agent integration and tool orchestration |
+| RAG | Travel-document indexing and semantic retrieval |
+| MCP | Custom server, client and tool integration |
+| Travel services | Destinations, itineraries, budgets and reservations |
+| Notifications | User-specific in-app notifications |
+| Email | Transactional email delivery |
+| Automation | Scheduled travel reminders |
+| External services | Destination image retrieval |
 
 ---
 
-## 🚀 3. Core Functionalities — Project Requirements
+## 🚀 3. Core Functionalities
 
 The following functionalities implement the main travel-management and AI requirements of the project.
 
@@ -73,28 +88,51 @@ The following functionalities implement the main travel-management and AI requir
 
 The backend provides an AI-powered assistant that processes natural-language travel requests.
 
-Its capabilities include:
+**Capabilities:**
 
-- Understanding travel-related questions.
-- Maintaining conversational context.
-- Suggesting destinations based on user preferences.
-- Generating personalized travel recommendations.
-- Identifying missing information and asking for clarification.
-- Coordinating the appropriate AI tools.
+- Understand travel-related questions.
+- Maintain conversational context.
+- Suggest destinations based on user preferences.
+- Generate personalized travel recommendations.
+- Identify missing information and request clarification.
+- Coordinate the appropriate AI tools.
 
 ### 🧠 3.2 Retrieval-Augmented Generation (RAG)
 
-The RAG system enables the assistant to retrieve information from a dedicated travel-document corpus before generating an answer.
+The RAG system allows the assistant to retrieve information from a dedicated travel-document corpus before generating an answer.
 
 **Processing workflow:**
 
-1. Travel documents are collected in the knowledge base.
-2. Documents are processed and divided into passages.
-3. Embeddings are generated.
-4. Passages are indexed in ChromaDB.
-5. User questions are converted into embeddings.
-6. Relevant passages are retrieved through semantic search.
-7. The language model generates an answer using the retrieved context.
+```text
+Travel Documents
+      |
+      v
+Document Processing
+      |
+      v
+Text Chunking
+      |
+      v
+Embedding Generation
+      |
+      v
+ChromaDB Vector Index
+      |
+      v
+User Question
+      |
+      v
+Semantic Retrieval
+      |
+      v
+Relevant Context
+      |
+      v
+Language Model
+      |
+      v
+Context-Based Answer
+```
 
 **Implemented capabilities:**
 
@@ -108,16 +146,16 @@ The RAG system enables the assistant to retrieve information from a dedicated tr
 
 ### 🔌 3.3 MCP — Model Context Protocol
 
-A custom MCP server was developed to expose travel-management operations to the AI agent.
+A custom MCP server exposes travel-management operations to the AI agent.
 
-The MCP architecture separates the agent's reasoning from the execution of business operations.
+This architecture separates the agent's reasoning from the execution of business operations.
 
-| MCP Tool                 | Responsibility                        |
-| ------------------------ | ------------------------------------- |
-| `rechercher_offres`      | Search available travel offers.       |
-| `consulter_voyages`      | Retrieve existing travel information. |
-| `gerer_reservation`      | Manage simulated reservations.        |
-| `calculer_budget_voyage` | Calculate travel budgets.             |
+| MCP Tool | Responsibility |
+|---|---|
+| `rechercher_offres` | Search available travel offers |
+| `consulter_voyages` | Retrieve existing travel information |
+| `gerer_reservation` | Manage simulated reservations |
+| `calculer_budget_voyage` | Calculate travel budgets |
 
 The MCP client discovers and invokes the tools exposed by the custom server.
 
@@ -126,7 +164,7 @@ The MCP client discovers and invokes the tools exposed by the custom server.
 The backend supports travel itinerary operations:
 
 - Generate structured travel itineraries.
-- Organize travel activities by day.
+- Organize activities by day.
 - Save itinerary information.
 - Retrieve existing travel information.
 - Adapt recommendations to travel preferences.
@@ -148,17 +186,17 @@ The reservation service manages simulated travel reservations.
 - Modify existing reservations.
 - Cancel reservations.
 - Validate reservation operations.
-- Apply confirmation requirements before sensitive actions.
+- Require confirmation before sensitive actions.
 
-All reservation operations are simulated for academic demonstration purposes. No real payments or commercial bookings are processed.
+> **Important:** All reservation operations are simulated for academic demonstration purposes. No real payments or commercial bookings are processed.
 
 ---
 
-## ⭐ 4. Additional Features Developed Beyond the Initial Requirements
+## ⭐ 4. Additional Features Beyond the Initial Requirements
 
-This section highlights the additional backend functionalities developed to extend the original project scope.
+Beyond the core travel-planning and AI functionalities, additional backend features were developed to improve communication, automation and the overall application experience.
 
-These features go beyond the basic travel-planning, RAG, and MCP requirements and add automation, communication, and improved user experience.
+These contributions introduce a dedicated notification layer, transactional email delivery, background scheduling and external image integration.
 
 ### 🔔 4.1 Complete In-App Notification System
 
@@ -173,22 +211,20 @@ A dedicated notification system was developed to provide each user with personal
 - Marking all notifications as read.
 - User isolation to prevent access to another user's notifications.
 
-**Available notification categories:**
+**Notification categories:**
 
-| Type                    | Description                 |
-| ----------------------- | --------------------------- |
-| `reservation_confirmed` | Reservation confirmation    |
-| `reservation_modified`  | Reservation modification    |
-| `reservation_cancelled` | Reservation cancellation    |
-| `travel_reminder`       | Upcoming departure reminder |
+| Type | Description |
+|---|---|
+| `reservation_confirmed` | Reservation confirmation |
+| `reservation_modified` | Reservation modification |
+| `reservation_cancelled` | Reservation cancellation |
+| `travel_reminder` | Upcoming departure reminder |
 
 **Technical contribution:** Database model, notification service, API endpoints, user-specific access control and integration with reservation operations.
 
 ### 📧 4.2 Automated Email Notifications with Brevo
 
-An email delivery service was integrated using **Brevo SMTP**.
-
-The objective is to notify users by email when important travel events occur.
+An email delivery service was integrated using **Brevo SMTP** to notify users about important travel events.
 
 **Email notifications include:**
 
@@ -201,7 +237,7 @@ The objective is to notify users by email when important travel events occur.
 
 - SMTP integration with Brevo.
 - Secure configuration through environment variables.
-- Port 587 with STARTTLS.
+- Port `587` with STARTTLS.
 - Centralized email sending service.
 - Error handling for SMTP failures.
 - Separation between database operations and email delivery.
@@ -232,7 +268,7 @@ A background scheduling mechanism was developed to automatically remind users ab
 - Configurable timezone through `APP_TIMEZONE`.
 - Default timezone: `Africa/Casablanca`.
 
-This feature automates a task that would otherwise require users to manually check their departure dates.
+This feature automates departure reminders without requiring users to manually check their travel dates.
 
 ### 🖼️ 4.4 Destination Image Integration with Unsplash
 
@@ -252,77 +288,68 @@ This integration enriches destination information with relevant visual resources
 
 ## 🏗️ 5. Technical Architecture
 
-The backend is organized into specialized components that communicate through clearly defined responsibilities.
+The backend is organized into specialized components with clearly defined responsibilities.
 
-```text
-                    🌐 API REQUEST
-                          |
-                          v
-                    ⚡ FASTAPI
-                          |
-        +-----------------+------------------+
-        |                 |                  |
-        v                 v                  v
-   🤖 AI AGENT       🗄️ DATABASE       🔔 NOTIFICATIONS
-        |                                    |
-        |                                    +------> 📧 BREVO
-        |
-        +--------------------------+
-        |                          |
-        v                          v
-    🧠 RAG ENGINE              🔌 MCP CLIENT
-        |                          |
-        v                          v
-   📚 TRAVEL CORPUS           🛠️ MCP SERVER
-                                   |
-                                   v
-                          TRAVEL MANAGEMENT TOOLS
+### System Architecture
 
-        ⏰ BACKGROUND SCHEDULER
-                  |
-                  v
-        UPCOMING TRAVEL REMINDERS
+```mermaid
+flowchart TB
+    A["🌐 API Request"] --> B["⚡ FastAPI Backend"]
 
-        🖼️ IMAGE SERVICE
-                  |
-                  v
-              UNSPLASH API
+    B --> C["🤖 AI Agent"]
+    B --> D[("🗄️ Database")]
+    B --> E["🔔 Notification Service"]
+
+    C --> F["🧠 RAG Engine"]
+    C --> G["🔌 MCP Client"]
+
+    F --> H[("📚 Travel Corpus / ChromaDB")]
+    G --> I["🛠️ Custom MCP Server"]
+    I --> J["Travel Management Tools"]
+
+    E --> K["📧 Brevo SMTP"]
+
+    L["⏰ Background Scheduler"] --> D
+    L --> E
+
+    B --> M["🖼️ Image Service"]
+    M --> N["Unsplash API"]
 ```
 
 ### Component Responsibilities
 
-| Component            | Responsibility                                 |
-| -------------------- | ---------------------------------------------- |
-| FastAPI              | HTTP endpoints and application lifecycle.      |
-| AI Agent             | Request interpretation and tool orchestration. |
-| RAG Engine           | Semantic retrieval from travel documents.      |
-| ChromaDB             | Vector storage and semantic search.            |
-| MCP Client           | Discovery and invocation of MCP tools.         |
-| MCP Server           | Exposure of travel-management operations.      |
-| Database             | Persistent application data.                   |
-| Notification Service | In-app notification management.                |
-| Email Service        | Transactional email delivery through Brevo.    |
-| Reminder Scheduler   | Automatic detection of upcoming departures.    |
-| Image Service        | Destination image retrieval through Unsplash.  |
+| Component | Responsibility |
+|---|---|
+| FastAPI | HTTP endpoints and application lifecycle |
+| AI Agent | Request interpretation and tool orchestration |
+| RAG Engine | Semantic retrieval from travel documents |
+| ChromaDB | Vector storage and semantic search |
+| MCP Client | Discovery and invocation of MCP tools |
+| MCP Server | Exposure of travel-management operations |
+| Database | Persistent application data |
+| Notification Service | In-app notification management |
+| Email Service | Transactional email delivery through Brevo |
+| Reminder Scheduler | Automatic detection of upcoming departures |
+| Image Service | Destination image retrieval through Unsplash |
 
 ---
 
 ## 🧰 6. Technologies Used
 
-| Technology   | Purpose                            |
-| ------------ | ---------------------------------- |
-| Python       | Main programming language          |
-| FastAPI      | REST API development               |
-| LangChain    | AI agent orchestration             |
-| Gemini       | Language model integration         |
-| RAG          | Document-based knowledge retrieval |
-| ChromaDB     | Vector database                    |
-| MCP          | AI tool integration protocol       |
-| SQLAlchemy   | Database access                    |
-| SQLite       | Local development database         |
-| Unsplash API | Destination images                 |
-| Brevo SMTP   | Email notifications                |
-| Pytest       | Automated testing                  |
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| FastAPI | REST API development |
+| LangChain | AI agent orchestration |
+| Gemini | Language model integration |
+| RAG | Document-based knowledge retrieval |
+| ChromaDB | Vector database |
+| MCP | AI tool integration protocol |
+| SQLAlchemy | Database access |
+| SQLite | Local development database |
+| Unsplash API | Destination images |
+| Brevo SMTP | Email notifications |
+| Pytest | Automated testing |
 
 ---
 
@@ -388,22 +415,22 @@ The backend is organized into specialized components that communicate through cl
 
 ### Important Backend Modules
 
-| File                               | Description                                       |
-| ---------------------------------- | ------------------------------------------------- |
-| `app/main.py`                      | FastAPI application initialization and lifecycle. |
-| `app/config.py`                    | Environment variables and configuration.          |
-| `app/db.py`                        | Database connection and sessions.                 |
-| `app/models.py`                    | Database models.                                  |
-| `app/security.py`                  | Authentication and access control.                |
-| `app/routers/`                     | API endpoints.                                    |
-| `app/services/agent.py`            | AI agent orchestration.                           |
-| `app/services/rag.py`              | RAG retrieval and generation.                     |
-| `app/services/reservations.py`     | Reservation business logic.                       |
-| `app/services/notifications.py`    | In-app notifications and email workflows.         |
-| `app/services/travel_reminders.py` | Automatic departure reminders.                    |
-| `app/services/images.py`           | Unsplash integration.                             |
-| `mcp_server/server.py`             | Custom MCP server.                                |
-| `tests/`                           | Automated backend tests.                          |
+| File | Description |
+|---|---|
+| `app/main.py` | FastAPI initialization and application lifecycle |
+| `app/config.py` | Environment variables and configuration |
+| `app/db.py` | Database connection and sessions |
+| `app/models.py` | Database models |
+| `app/security.py` | Authentication and access control |
+| `app/routers/` | API endpoints |
+| `app/services/agent.py` | AI agent orchestration |
+| `app/services/rag.py` | RAG retrieval and generation |
+| `app/services/reservations.py` | Reservation business logic |
+| `app/services/notifications.py` | In-app notifications and email workflows |
+| `app/services/travel_reminders.py` | Automatic departure reminders |
+| `app/services/images.py` | Unsplash integration |
+| `mcp_server/server.py` | Custom MCP server |
+| `tests/` | Automated backend tests |
 
 ---
 
@@ -457,7 +484,7 @@ Copy-Item .env.example .env
 
 Configure the required API keys and settings in the local file.
 
-⚠️ **Security:** Never commit `.env` or publish private API credentials on GitHub.
+> 🔐 **Security:** Never commit `.env` or publish private API credentials on GitHub.
 
 ### Step 6 — Initialize the database
 
@@ -481,13 +508,13 @@ From the `backend` directory, activate the virtual environment and execute:
 uvicorn app.main:app --reload
 ```
 
-The API will be available at:
+### Available API Resources
 
-| Resource    | URL                                                        |
-| ----------- | ---------------------------------------------------------- |
-| Backend API | [http://127.0.0.1:8000](http://127.0.0.1:8000)             |
-| Swagger UI  | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)   |
-| ReDoc       | [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc) |
+| Resource | URL |
+|---|---|
+| Backend API | [http://127.0.0.1:8000](http://127.0.0.1:8000) |
+| Swagger UI | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) |
+| ReDoc | [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc) |
 
 The custom MCP server is located in `backend/mcp_server/server.py`. Its execution and connection settings should follow the MCP configuration documented in the backend.
 
@@ -505,16 +532,16 @@ pytest -v
 
 ### Main Test Areas
 
-| Test File                  | Purpose                                   |
-| -------------------------- | ----------------------------------------- |
-| `test_api.py`              | API behavior.                             |
-| `test_agent_mcp.py`        | AI agent and MCP integration.             |
-| `test_images.py`           | Destination image retrieval.              |
-| `test_import.py`           | Data import operations.                   |
-| `test_notifications.py`    | Notification behavior and user isolation. |
-| `test_travel_reminders.py` | Automatic reminder logic.                 |
+| Test File | Purpose |
+|---|---|
+| `test_api.py` | API behavior |
+| `test_agent_mcp.py` | AI agent and MCP integration |
+| `test_images.py` | Destination image retrieval |
+| `test_import.py` | Data import operations |
+| `test_notifications.py` | Notification behavior and user isolation |
+| `test_travel_reminders.py` | Automatic reminder logic |
 
-The previously reported full backend test run completed with **59 passing tests**. Run the suite again after any subsequent code changes to confirm the current result.
+> **Previous test result:** The previously reported full backend test run completed with **59 passing tests**. Run the suite again after subsequent code changes to confirm the current result.
 
 ---
 
@@ -532,7 +559,7 @@ The backend includes safeguards to protect application data and business operati
 - Separation of email failures from committed database operations.
 - Duplicate-reminder prevention.
 
-**Important:** Reservations are simulated for academic demonstration purposes. The application does not process real payments or confirm commercial travel bookings.
+> **Important:** Reservations are simulated for academic demonstration purposes. The application does not process real payments or confirm commercial travel bookings.
 
 ---
 
@@ -540,19 +567,19 @@ The backend includes safeguards to protect application data and business operati
 
 Additional technical resources are available in the repository:
 
-| File                        | Description                        |
-| --------------------------- | ---------------------------------- |
-| `backend/README.md`         | Backend setup and documentation.   |
-| `backend/docs/API.md`       | API documentation.                 |
-| `backend/docs/TESTS.md`     | Testing documentation.             |
-| `backend/docs/openapi.json` | OpenAPI specification.             |
-| `backend/.env.example`      | Example environment configuration. |
+| File | Description |
+|---|---|
+| `backend/README.md` | Backend setup and documentation |
+| `backend/docs/API.md` | API documentation |
+| `backend/docs/TESTS.md` | Testing documentation |
+| `backend/docs/openapi.json` | OpenAPI specification |
+| `backend/.env.example` | Example environment configuration |
 
 ---
 
 ## 🎓 13. Backend Contributions
 
-The Backend development involved implementing the application's technical foundation, integrating AI services, and developing additional functionalities beyond the initial project requirements.
+The backend development involved implementing the application's technical foundation, integrating AI services and developing additional functionalities beyond the initial project requirements.
 
 ### Main Contributions
 
@@ -569,25 +596,29 @@ The Backend development involved implementing the application's technical founda
 - Unsplash API integration for destination images.
 - Backend tests and technical documentation.
 
-### Additional Value Delivered
+### ⭐ Additional Value Delivered
 
-Beyond the core travel-planning requirements, the backend was extended with a complete communication and automation layer:
+Beyond the core travel-planning requirements, the backend was extended with a communication and automation layer:
 
-- Users can receive notifications inside the application.
-- Important reservation events can trigger email notifications.
-- Upcoming departures can trigger automatic reminders.
-- Destination images can be retrieved from an external image service.
-- Notification access is isolated by authenticated user.
-- Duplicate reminder processing is prevented through database tracking.
+| Added Capability | Value Delivered |
+|---|---|
+| In-app notifications | Users can access personalized notifications |
+| Brevo email integration | Important reservation events can trigger email notifications |
+| Automatic scheduler | Upcoming departures can trigger reminders |
+| Unsplash integration | Destination images can be retrieved through an external API |
+| User isolation | Notification data remains restricted to its authenticated owner |
+| Duplicate prevention | Processed reminders are tracked in the database |
 
-These additions make the backend more complete by introducing automated communication, scheduled operations, and external service integration.
+These additions make the backend more complete by introducing automated communication, scheduled operations and external service integration.
 
 ---
 
-\<p align="center">   \*\*🌍 SAFARNOVA — BACKEND\*\*
+<div align="center">
 
-*Intelligent services. Automated operations. Smarter travel.* ✈️
+### 🌍 SAFARNOVA — BACKEND
 
-Mundiapolis University — 3ACINFO — V5
+**Intelligent services. Automated operations. Smarter travel. ✈️**
 
-\</p>
+*Mundiapolis University · 3ACINFO · Version V5*
+
+</div>
