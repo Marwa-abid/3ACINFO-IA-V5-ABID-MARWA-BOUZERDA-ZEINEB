@@ -1,79 +1,30 @@
-# 🌍 SAFARNOVA
-### Intelligent Travel Planner — Full Stack
-
-**✈️ Plan. Discover. Experience.**
-
-An intelligent backend powering personalized travel planning, AI-driven recommendations and automated travel services.
-
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-AI-1C3C3C?style=flat-square)
-![RAG](https://img.shields.io/badge/RAG-Enabled-8A2BE2?style=flat-square)
-![MCP](https://img.shields.io/badge/MCP-Integrated-FF8C00?style=flat-square)
-![FAISS](https://img.shields.io/badge/FAISS-Vector%20Database-5B4BDB?style=flat-square)
-![Brevo](https://img.shields.io/badge/Brevo-Email%20Service-0B996E?style=flat-square)
-
----
-
-## 📑 Table of Contents
-
-- [Frontend](#️-frontend-marzeitrip)
-- [1. Project Overview](#-1-project-overview)
-- [2. Backend Scope](#-2-backend-scope)
-- [3. Core Functionalities](#-3-core-functionalities)
-- [4. Additional Features](#-4-additional-features-beyond-the-initial-requirements)
-- [5. Technical Architecture](#-5-technical-architecture)
-- [6. Technologies](#-6-technologies-used)
-- [7. Backend Structure](#-7-backend-project-structure)
-- [8. Installation and Configuration](#-8-installation--configuration)
-- [9. Running the Backend](#-9-running-the-backend)
-- [10. Automated Testing](#-10-automated-testing)
-- [11. Security and Reliability](#-11-security--reliability)
-- [12. Technical Documentation](#-12-technical-documentation)
-- [13. Backend Contributions](#-13-backend-contributions)
-
----
-
-## 🌍 1. Project Overview
-
-**Safarnova** is an intelligent travel-planning application developed as part of the Applied Artificial Intelligence project at **Mundiapolis University**.
-
-This repository contains the frontend and the backend. The sections below document the backend implementation, including the REST API, business logic, database, AI services, RAG pipeline, MCP integration and additional services developed to extend the application's capabilities.
-
-The backend processes travel requests, retrieves relevant information, coordinates AI tools, manages reservations, calculates budgets and handles user-related operations.
-
-### 🎯 Main Objectives
-
-- Build a structured and reliable REST API.
-- Integrate an AI-powered travel assistant.
-- Implement a Retrieval-Augmented Generation (RAG) pipeline.
-- Develop a custom MCP server.
-- Manage travel-related business operations.
-- Protect user data and reservation operations.
-- Extend the application with automated services and external integrations.
-
-> **Academic context:** Mundiapolis University — 3ACINFO  
-> **Project version:** V5
-
----
-
 ## 🖥️ Frontend (MarZeitrip)
 
-**Réalisé par Zeineb BOUZERDA.** L’interface web de Safarnova est présentée sous le nom **MarZeitrip**. Elle communique avec l’API FastAPI.
+**Réalisé par Zeineb BOUZERDA** (interface utilisateur et intégration avec l’API). L’interface web de Safarnova est présentée sous le nom **MarZeitrip**. Elle communique uniquement avec l’API REST FastAPI, en HTTP/JSON.
 
 ### Technologies
 
-React 18, Vite 5, lucide-react, CSS natif et un globe 3D écrit en React.
+| Technologie | Rôle |
+|---|---|
+| React 18 et Vite 5 | Composants réutilisables et démarrage rapide |
+| lucide-react | Icônes cohérentes |
+| CSS natif | Thèmes clair et sombre, animations |
+| Globe 3D en React | Globe animé, sans moteur 3D externe |
 
 ### Fonctionnalités
 
-- Connexion, création de compte, mode clair et mode sombre.
-- Accueil avec recherche et destinations populaires illustrées.
-- Exploration des destinations, offres et réservation simulée.
-- Mes voyages : réservations, annulation avec frais, itinéraire et calculateur de budget.
-- Assistant IA : historique des conversations, sources, outils appelés et confirmation des actions.
-- Notifications et profil (préférences de voyage).
-- Import et réindexation des documents pour l’administrateur.
+| Page | Ce que l’utilisateur peut faire |
+|---|---|
+| Connexion | Se connecter ou créer un compte |
+| Accueil | Rechercher une destination, utiliser les raccourcis, voir les destinations populaires |
+| Destinations | Chercher par nom, pays ou type de séjour, consulter les offres et réserver (simulation) |
+| Mes voyages | Suivre les réservations (à venir, passées, annulées), annuler, consulter l’itinéraire jour par jour avec ses sources, l’imprimer ou l’exporter en PDF, calculer le budget |
+| Assistant IA | Dialoguer avec l’agent, retrouver l’historique, voir les sources et les outils appelés, confirmer les actions sensibles |
+| Notifications | Consulter les notifications et les marquer comme lues |
+| Profil | Gérer les centres d’intérêt, le rythme de voyage, le budget cible et l’accessibilité |
+| Documents (administrateur) | Importer (PDF, DOCX, TXT, MD) et réindexer les documents du corpus |
+
+La modification d’une réservation passe par l’assistant IA.
 
 ### Installation et lancement
 
@@ -89,7 +40,24 @@ Ouvrir http://localhost:5173.
 
 ### Comptes de démonstration (fictifs)
 
-Après `python -m scripts.seed` : `anas@demo.ma` (voyageur), `conseiller@demo.ma`, `admin@demo.ma`, mot de passe `Demo1234!`.
+Après `python -m scripts.seed` (depuis `backend/`) :
+
+| Rôle | Adresse |
+|---|---|
+| Voyageur | `anas@demo.ma` |
+| Conseiller | `conseiller@demo.ma` |
+| Administrateur | `admin@demo.ma` |
+
+Mot de passe : `Demo1234!`
+
+> Les accès rapides de la page de connexion et les mots de passe courts (4 caractères) sont réservés à la démonstration académique.
+
+### Limites de l’interface
+
+- Pas encore d’écran pour créer des offres ni gérer les comptes et les destinations.
+- Pas d’écran dédié au journal des appels d’outils (accessible à l’administrateur via `/admin/agent-logs`).
+- Pas de recherche de destination par saison et durée.
+- Pas encore de tests automatisés du frontend.
 
 ### Captures d’écran
 
@@ -102,14 +70,12 @@ Après `python -m scripts.seed` : `anas@demo.ma` (voyageur), `conseiller@demo.ma
 <tr><td align="center"><img src="docs/screenshots/notifications.png" width="420" alt="Notifications"><br><sub>Notifications</sub></td><td align="center"><img src="docs/screenshots/profil.png" width="420" alt="Profil"><br><sub>Profil</sub></td></tr>
 </table>
 
-## 📄 Rapport et vidéo
-
-- [Mini-rapport (PDF)](docs/Rapport_Safarnova_ABID_BOUZERDA.pdf)
-- Vidéo de démonstration : **LIEN À AJOUTER**
 
 ## 👩‍💻 Équipe
 
-Marwa ABID et Zeineb BOUZERDA, 3ACINFO, encadrées par Pr. Habib AYAD.
+Marwa ABID (principalement le backend et les services d’IA) et Zeineb BOUZERDA (interface utilisateur et intégration avec l’API), 3ACINFO, encadrées par Pr. Habib AYAD.
+
+---
 
 ---
 
