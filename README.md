@@ -1,30 +1,145 @@
 ## 🖥️ Frontend (MarZeitrip)
 
-**Réalisé par Zeineb BOUZERDA** (interface utilisateur et intégration avec l’API). L’interface web de Safarnova est présentée sous le nom **MarZeitrip**. Elle communique uniquement avec l’API REST FastAPI, en HTTP/JSON.
+**Réalisé par Zeineb BOUZERDA.** L’interface web de Safarnova est présentée sous le nom **MarZeitrip**. Elle communique uniquement avec l’API FastAPI, en HTTP/JSON.
 
-### Technologies
+**Technologies :** React 18, Vite 5, lucide-react, CSS natif et un globe 3D écrit en React.
 
-| Technologie | Rôle |
+### Architecture
+
+```mermaid
+flowchart LR
+    U["👤 Utilisateur"] --> F["⚛️ Frontend React + Vite<br/>port 5173"]
+    F -->|"HTTP / JSON"| A["⚡ API FastAPI<br/>port 8000<br/>JWT, rôles, règles métier"]
+    A --> G["🤖 Agent LangChain + Gemini"]
+    A --> D[("🗄️ SQLite / MySQL")]
+    A --> S["📧 Brevo · 🖼️ Unsplash"]
+    G --> R["📚 RAG / FAISS"]
+    G --> C["🔌 Client MCP"]
+    C --> M["🛠️ Serveur MCP"]
+    M --> D
+```
+
+### Navigation
+
+```mermaid
+flowchart TD
+    L["Connexion / Création de compte"] --> H["Accueil"]
+    H --> DE["Destinations"]
+    H --> V["Mes voyages"]
+    H --> AS["Assistant IA"]
+    H --> N["Notifications"]
+    H --> P["Profil"]
+    H -.->|"administrateur"| DO["Documents"]
+    DE --> O["Offres et réservation simulée"]
+    V --> R["Réservations et annulation"]
+    V --> I["Itinéraire jour par jour"]
+    V --> B["Calculateur de budget"]
+```
+
+### Cas d’utilisation
+
+```mermaid
+flowchart LR
+    VO["🧳 Voyageur"] --> U1(["Rechercher une destination"])
+    VO --> U2(["Dialoguer avec l’assistant"])
+    VO --> U3(["Réserver ou annuler"])
+    VO --> U4(["Consulter ses voyages"])
+    CO["🧑‍💼 Conseiller"] --> U5(["Suivre les dossiers"])
+    CO --> U6(["Ajuster les capacités"])
+    AD["🛡️ Administrateur"] --> U7(["Importer et réindexer les documents"])
+```
+
+### Réservation via l’assistant
+
+Aucune écriture n’est exécutée sans confirmation.
+
+```mermaid
+sequenceDiagram
+    actor U as Voyageur
+    participant F as Frontend
+    participant A as API FastAPI
+    participant G as Agent IA
+    participant M as Serveur MCP
+    participant D as Base de données
+    U->>F: Demande une réservation
+    F->>A: Envoie le message
+    A->>G: Transmet la demande
+    G->>A: Propose une action en attente
+    A-->>F: Résumé et montant
+    F-->>U: Demande de confirmation
+    U->>F: Confirme
+    F->>A: Confirmation
+    A->>M: Appelle gerer_reservation
+    M->>D: Enregistre la réservation
+    A-->>F: Numéro et statut
+```
+
+### Fonctionnalités détaillées
+
+| Page | Détails |
 |---|---|
-| React 18 et Vite 5 | Composants réutilisables et démarrage rapide |
-| lucide-react | Icônes cohérentes |
-| CSS natif | Thèmes clair et sombre, animations |
-| Globe 3D en React | Globe animé, sans moteur 3D externe |
+| Connexion | Connexion et création de compte, affichage du mot de passe, accès rapide aux comptes de démonstration |
+| Accueil | Recherche, raccourcis, nombre de dossiers actifs et destinations populaires |
+| Destinations | Recherche par ville ou pays, filtre par pays et par type de séjour (culture, nature, plage, gastronomie, architecture), offres avec badge d’accessibilité |
+| Mes voyages | Onglets À venir, Passés, Annulées, Mon itinéraire et Budget ; frais affichés avant toute annulation |
+| Assistant IA | Historique, suggestions de départ, sources, outils appelés, boutons Confirmer et Refuser, photo de la destination citée |
+| Notifications | Compteur de non lues, marquage individuel ou global, icône selon le type |
+| Profil | Centres d’intérêt, rythme, budget cible et accessibilité |
+| Documents | Import PDF, DOCX, TXT ou MD et réindexation (administrateur) |
 
-### Fonctionnalités
+Pour le conseiller et l’administrateur, le bouton **Réserver** devient **Capacité** : il permet d’ajuster les places d’une offre à une date donnée.
 
-| Page | Ce que l’utilisateur peut faire |
+### Structure du code
+
+```text
+frontend/src/
+├── main.jsx      point d’entrée React
+├── App.jsx       connexion, menu, thème et navigation
+├── pages.jsx     les pages de l’application
+├── api.js        appels HTTP et chargement des données
+├── ui.jsx        composants partagés (chargement, erreurs, icônes)
+├── photos.jsx    photos des destinations
+├── Globe3D.jsx   globe 3D
+└── style.css     thèmes et mise en page responsive
+```
+
+```mermaid
+flowchart TD
+    Main["main.jsx"] --> App["App.jsx"]
+    App --> Pages["pages.jsx"]
+    App --> Globe["Globe3D.jsx"]
+    Pages --> Globe
+    Pages --> Photos["photos.jsx"]
+    Pages --> UI["ui.jsx"]
+    App --> Api["api.js"]
+    Pages --> Api
+    Api -->|"HTTP"| Back["API FastAPI"]
+```
+
+### Communication avec l’API
+
+Tous les appels à l’API passent par `api.js`, qui ajoute le jeton JWT, affiche un message clair si le serveur est injoignable et déconnecte l’utilisateur quand la session expire (code 401).
+
+| Écran | Routes utilisées |
 |---|---|
-| Connexion | Se connecter ou créer un compte |
-| Accueil | Rechercher une destination, utiliser les raccourcis, voir les destinations populaires |
-| Destinations | Chercher par nom, pays ou type de séjour, consulter les offres et réserver (simulation) |
-| Mes voyages | Suivre les réservations (à venir, passées, annulées), annuler, consulter l’itinéraire jour par jour avec ses sources, l’imprimer ou l’exporter en PDF, calculer le budget |
-| Assistant IA | Dialoguer avec l’agent, retrouver l’historique, voir les sources et les outils appelés, confirmer les actions sensibles |
-| Notifications | Consulter les notifications et les marquer comme lues |
-| Profil | Gérer les centres d’intérêt, le rythme de voyage, le budget cible et l’accessibilité |
-| Documents (administrateur) | Importer (PDF, DOCX, TXT, MD) et réindexer les documents du corpus |
+| Connexion | `/auth/register`, `/auth/login` |
+| Destinations | `/destinations`, `/offers`, `/offers/{id}/availability`, `/reservations` |
+| Mes voyages | `/reservations`, `/itineraries`, `/budget`, annulation et frais |
+| Assistant IA | `/conversations`, `/assistant/chat`, `/assistant/actions/{id}/{decision}` |
+| Notifications | `/notifications`, `/notifications/unread-count`, `/notifications/read-all` |
+| Profil | `/me/preferences` |
+| Documents | `/documents`, `/documents/reindex` |
 
-La modification d’une réservation passe par l’assistant IA.
+L’adresse du backend se configure avec `VITE_API_URL` (par défaut `http://127.0.0.1:8000`).
+
+### Ergonomie
+
+- Mode clair et mode sombre, avec choix mémorisé dans le navigateur.
+- Interface adaptée aux écrans moyens et petits.
+- Indicateurs de chargement, messages d’erreur et états vides.
+- Impression ou export PDF de l’itinéraire.
+- Animations désactivées si le système demande de les réduire.
+- Photos locales, complétées par des vignettes Wikipédia, avec un visuel de remplacement en cas d’échec.
 
 ### Installation et lancement
 
@@ -40,42 +155,15 @@ Ouvrir http://localhost:5173.
 
 ### Comptes de démonstration (fictifs)
 
-Après `python -m scripts.seed` (depuis `backend/`) :
+Après `python -m scripts.seed` : `anas@demo.ma` (voyageur), `conseiller@demo.ma`, `admin@demo.ma`, mot de passe `Demo1234!`.
 
-| Rôle | Adresse |
-|---|---|
-| Voyageur | `anas@demo.ma` |
-| Conseiller | `conseiller@demo.ma` |
-| Administrateur | `admin@demo.ma` |
+## 📄 Rapport
 
-Mot de passe : `Demo1234!`
-
-> Les accès rapides de la page de connexion et les mots de passe courts (4 caractères) sont réservés à la démonstration académique.
-
-### Limites de l’interface
-
-- Pas encore d’écran pour créer des offres ni gérer les comptes et les destinations.
-- Pas d’écran dédié au journal des appels d’outils (accessible à l’administrateur via `/admin/agent-logs`).
-- Pas de recherche de destination par saison et durée.
-- Pas encore de tests automatisés du frontend.
-
-### Captures d’écran
-
-<table>
-<tr><td align="center"><img src="docs/screenshots/connexion.png" width="420" alt="Connexion"><br><sub>Connexion</sub></td><td align="center"><img src="docs/screenshots/accueil.png" width="420" alt="Accueil"><br><sub>Accueil</sub></td></tr>
-<tr><td align="center"><img src="docs/screenshots/sombre.png" width="420" alt="Mode sombre"><br><sub>Mode sombre</sub></td><td align="center"><img src="docs/screenshots/destinations.png" width="420" alt="Destinations"><br><sub>Destinations</sub></td></tr>
-<tr><td align="center"><img src="docs/screenshots/offres.png" width="420" alt="Offres"><br><sub>Offres</sub></td><td align="center"><img src="docs/screenshots/voyages.png" width="420" alt="Mes voyages"><br><sub>Mes voyages</sub></td></tr>
-<tr><td align="center"><img src="docs/screenshots/itineraire.png" width="420" alt="Itinéraire"><br><sub>Itinéraire</sub></td><td align="center"><img src="docs/screenshots/budget.png" width="420" alt="Budget"><br><sub>Budget</sub></td></tr>
-<tr><td align="center"><img src="docs/screenshots/assistant.png" width="420" alt="Assistant IA"><br><sub>Assistant IA</sub></td><td align="center"><img src="docs/screenshots/documents.png" width="420" alt="Documents"><br><sub>Documents</sub></td></tr>
-<tr><td align="center"><img src="docs/screenshots/notifications.png" width="420" alt="Notifications"><br><sub>Notifications</sub></td><td align="center"><img src="docs/screenshots/profil.png" width="420" alt="Profil"><br><sub>Profil</sub></td></tr>
-</table>
-
+- [Mini-rapport (PDF)](docs/Rapport_Safarnova_ABID_BOUZERDA.pdf)
 
 ## 👩‍💻 Équipe
 
-Marwa ABID (principalement le backend et les services d’IA) et Zeineb BOUZERDA (interface utilisateur et intégration avec l’API), 3ACINFO, encadrées par Pr. Habib AYAD.
-
----
+Marwa ABID et Zeineb BOUZERDA, 3ACINFO, encadrées par Pr. Habib AYAD.
 
 ---
 
