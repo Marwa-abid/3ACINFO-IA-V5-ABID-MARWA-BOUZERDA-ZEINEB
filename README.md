@@ -1,6 +1,12 @@
+## 👩‍💻 Équipe
+
+Marwa ABID et Zeineb BOUZERDA, 3ACINFO, encadrées par Pr. Habib AYAD.
+
+---
+
 ## 🖥️ Frontend (MarZeitrip)
 
-**Réalisé par Zeineb BOUZERDA.** L’interface web de Safarnova est présentée sous le nom **MarZeitrip**. Elle communique uniquement avec l’API FastAPI, en HTTP/JSON.
+ L’interface web de Safarnova est présentée sous le nom **MarZeitrip**. Elle communique uniquement avec l’API FastAPI, en HTTP/JSON.
 
 **Technologies :** React 18, Vite 5, lucide-react, CSS natif et un globe 3D écrit en React.
 
@@ -157,15 +163,8 @@ Ouvrir http://localhost:5173.
 
 Après `python -m scripts.seed` : `anas@demo.ma` (voyageur), `conseiller@demo.ma`, `admin@demo.ma`, mot de passe `Demo1234!`.
 
-## 📄 Rapport
 
-- [Mini-rapport (PDF)](docs/Rapport_Safarnova_ABID_BOUZERDA.pdf)
 
-## 👩‍💻 Équipe
-
-Marwa ABID et Zeineb BOUZERDA, 3ACINFO, encadrées par Pr. Habib AYAD.
-
----
 
 ## 🧩 2. Backend Scope
 
