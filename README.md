@@ -1,5 +1,5 @@
 # 🌍 SAFARNOVA
-### Intelligent Travel Planner — Backend Engineering
+### Intelligent Travel Planner — Full Stack
 
 **✈️ Plan. Discover. Experience.**
 
@@ -10,13 +10,14 @@ An intelligent backend powering personalized travel planning, AI-driven recommen
 ![LangChain](https://img.shields.io/badge/LangChain-AI-1C3C3C?style=flat-square)
 ![RAG](https://img.shields.io/badge/RAG-Enabled-8A2BE2?style=flat-square)
 ![MCP](https://img.shields.io/badge/MCP-Integrated-FF8C00?style=flat-square)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector%20Database-5B4BDB?style=flat-square)
+![FAISS](https://img.shields.io/badge/FAISS-Vector%20Database-5B4BDB?style=flat-square)
 ![Brevo](https://img.shields.io/badge/Brevo-Email%20Service-0B996E?style=flat-square)
 
 ---
 
 ## 📑 Table of Contents
 
+- [Frontend](#️-frontend-marzeitrip)
 - [1. Project Overview](#-1-project-overview)
 - [2. Backend Scope](#-2-backend-scope)
 - [3. Core Functionalities](#-3-core-functionalities)
@@ -37,7 +38,7 @@ An intelligent backend powering personalized travel planning, AI-driven recommen
 
 **Safarnova** is an intelligent travel-planning application developed as part of the Applied Artificial Intelligence project at **Mundiapolis University**.
 
-This repository documents the backend implementation, including the REST API, business logic, database, AI services, RAG pipeline, MCP integration and additional services developed to extend the application's capabilities.
+This repository contains the frontend and the backend. The sections below document the backend implementation, including the REST API, business logic, database, AI services, RAG pipeline, MCP integration and additional services developed to extend the application's capabilities.
 
 The backend processes travel requests, retrieves relevant information, coordinates AI tools, manages reservations, calculates budgets and handles user-related operations.
 
@@ -56,9 +57,65 @@ The backend processes travel requests, retrieves relevant information, coordinat
 
 ---
 
+## 🖥️ Frontend (MarZeitrip)
+
+**Réalisé par Zeineb BOUZERDA.** L’interface web de Safarnova est présentée sous le nom **MarZeitrip**. Elle communique avec l’API FastAPI.
+
+### Technologies
+
+React 18, Vite 5, lucide-react, CSS natif et un globe 3D écrit en React.
+
+### Fonctionnalités
+
+- Connexion, création de compte, mode clair et mode sombre.
+- Accueil avec recherche et destinations populaires illustrées.
+- Exploration des destinations, offres et réservation simulée.
+- Mes voyages : réservations, annulation avec frais, itinéraire et calculateur de budget.
+- Assistant IA : historique des conversations, sources, outils appelés et confirmation des actions.
+- Notifications et profil (préférences de voyage).
+- Import et réindexation des documents pour l’administrateur.
+
+### Installation et lancement
+
+Prérequis : Node.js 18 ou plus. Lancer d’abord le backend (port 8000), puis dans un second terminal :
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Ouvrir http://localhost:5173.
+
+### Comptes de démonstration (fictifs)
+
+Après `python -m scripts.seed` : `anas@demo.ma` (voyageur), `conseiller@demo.ma`, `admin@demo.ma`, mot de passe `Demo1234!`.
+
+### Captures d’écran
+
+<table>
+<tr><td align="center"><img src="docs/screenshots/connexion.png" width="420" alt="Connexion"><br><sub>Connexion</sub></td><td align="center"><img src="docs/screenshots/accueil.png" width="420" alt="Accueil"><br><sub>Accueil</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/sombre.png" width="420" alt="Mode sombre"><br><sub>Mode sombre</sub></td><td align="center"><img src="docs/screenshots/destinations.png" width="420" alt="Destinations"><br><sub>Destinations</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/offres.png" width="420" alt="Offres"><br><sub>Offres</sub></td><td align="center"><img src="docs/screenshots/voyages.png" width="420" alt="Mes voyages"><br><sub>Mes voyages</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/itineraire.png" width="420" alt="Itinéraire"><br><sub>Itinéraire</sub></td><td align="center"><img src="docs/screenshots/budget.png" width="420" alt="Budget"><br><sub>Budget</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/assistant.png" width="420" alt="Assistant IA"><br><sub>Assistant IA</sub></td><td align="center"><img src="docs/screenshots/documents.png" width="420" alt="Documents"><br><sub>Documents</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/notifications.png" width="420" alt="Notifications"><br><sub>Notifications</sub></td><td align="center"><img src="docs/screenshots/profil.png" width="420" alt="Profil"><br><sub>Profil</sub></td></tr>
+</table>
+
+## 📄 Rapport et vidéo
+
+- [Mini-rapport (PDF)](docs/Rapport_Safarnova_ABID_BOUZERDA.pdf)
+- Vidéo de démonstration : **LIEN À AJOUTER**
+
+## 👩‍💻 Équipe
+
+Marwa ABID et Zeineb BOUZERDA, 3ACINFO, encadrées par Pr. Habib AYAD.
+
+---
+
 ## 🧩 2. Backend Scope
 
-This documentation focuses exclusively on the **Backend**.
+The following sections focus on the **Backend**.
 
 It covers the technical implementation, the main project functionalities, the additional features developed beyond the initial requirements and the technologies used.
 
@@ -116,7 +173,7 @@ Text Chunking
 Embedding Generation
       |
       v
-ChromaDB Vector Index
+FAISS Vector Index
       |
       v
 User Question
@@ -142,7 +199,7 @@ Context-Based Answer
 - Handling of questions not covered by the corpus.
 - Document indexing and retrieval.
 
-**Technologies:** LangChain, embeddings, ChromaDB and Gemini.
+**Technologies:** LangChain, embeddings, FAISS and Gemini.
 
 ### 🔌 3.3 MCP — Model Context Protocol
 
@@ -155,9 +212,8 @@ This architecture separates the agent's reasoning from the execution of business
 | `rechercher_offres` | Search available travel offers |
 | `consulter_voyages` | Retrieve existing travel information |
 | `gerer_reservation` | Manage simulated reservations |
-| `calculer_budget_voyage` | Calculate travel budgets |
 
-The MCP client discovers and invokes the tools exposed by the custom server.
+The MCP client discovers and invokes the three tools exposed by the custom server. Budget calculation (`calculer_budget_voyage`) is a local LangChain tool.
 
 ### 📅 3.4 Itinerary Management
 
@@ -303,7 +359,7 @@ flowchart TB
     C --> F["🧠 RAG Engine"]
     C --> G["🔌 MCP Client"]
 
-    F --> H[("📚 Travel Corpus / ChromaDB")]
+    F --> H[("📚 Travel Corpus / FAISS")]
     G --> I["🛠️ Custom MCP Server"]
     I --> J["Travel Management Tools"]
 
@@ -323,7 +379,7 @@ flowchart TB
 | FastAPI | HTTP endpoints and application lifecycle |
 | AI Agent | Request interpretation and tool orchestration |
 | RAG Engine | Semantic retrieval from travel documents |
-| ChromaDB | Vector storage and semantic search |
+| FAISS | Vector storage and semantic search |
 | MCP Client | Discovery and invocation of MCP tools |
 | MCP Server | Exposure of travel-management operations |
 | Database | Persistent application data |
@@ -343,7 +399,7 @@ flowchart TB
 | LangChain | AI agent orchestration |
 | Gemini | Language model integration |
 | RAG | Document-based knowledge retrieval |
-| ChromaDB | Vector database |
+| FAISS | Vector database |
 | MCP | AI tool integration protocol |
 | SQLAlchemy | Database access |
 | SQLite | Local development database |
@@ -359,6 +415,9 @@ flowchart TB
 3ACINFO-IA-V5-ABID-MARWA-BOUZERDA-ZEINEB/
 │
 ├── README.md
+│
+├── docs/            (report and screenshots)
+├── frontend/        (React + Vite)
 │
 └── backend/
     │
@@ -489,13 +548,14 @@ Configure the required API keys and settings in the local file.
 ### Step 6 — Initialize the database
 
 ```bash
-python scripts/create_database.py
+python -m scripts.create_database   # MySQL only
+python -m scripts.seed
 ```
 
 ### Step 7 — Build the RAG index
 
 ```bash
-python scripts/build_index.py
+python -m scripts.build_index
 ```
 
 ---
