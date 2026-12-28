@@ -1,27 +1,27 @@
-## 👩‍💻 Équipe
+## 👩‍💻 Team
 
-Marwa ABID et Zeineb BOUZERDA, 3ACINFO, encadrées par Pr. Habib AYAD.
+Marwa ABID and Zeineb BOUZERDA, 3ACINFO, supervised by Pr. Habib AYAD.
 
 ---
 
 ## 🖥️ Frontend (MarZeitrip)
 
- L’interface web de Safarnova est présentée sous le nom **MarZeitrip**. Elle communique uniquement avec l’API FastAPI, en HTTP/JSON.
+Safarnova’s web interface is presented under the name **MarZeitrip**. It communicates only with the FastAPI API, over HTTP/JSON.
 
-**Technologies :** React 18, Vite 5, lucide-react, CSS natif et un globe 3D écrit en React.
+**Technologies:** React 18, Vite 5, lucide-react, native CSS and a 3D globe written in React.
 
 ### Architecture
 
 ```mermaid
 flowchart LR
-    U["👤 Utilisateur"] --> F["⚛️ Frontend React + Vite<br/>port 5173"]
-    F -->|"HTTP / JSON"| A["⚡ API FastAPI<br/>port 8000<br/>JWT, rôles, règles métier"]
-    A --> G["🤖 Agent LangChain + Gemini"]
+    U["👤 User"] --> F["⚛️ React + Vite frontend<br/>port 5173"]
+    F -->|"HTTP / JSON"| A["⚡ FastAPI API<br/>port 8000<br/>JWT, roles, business rules"]
+    A --> G["🤖 LangChain agent + Gemini"]
     A --> D[("🗄️ SQLite / MySQL")]
     A --> S["📧 Brevo · 🖼️ Unsplash"]
     G --> R["📚 RAG / FAISS"]
-    G --> C["🔌 Client MCP"]
-    C --> M["🛠️ Serveur MCP"]
+    G --> C["🔌 MCP client"]
+    C --> M["🛠️ MCP server"]
     M --> D
 ```
 
@@ -29,84 +29,86 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    L["Connexion / Création de compte"] --> H["Accueil"]
+    L["Sign in / Sign up"] --> H["Home"]
     H --> DE["Destinations"]
-    H --> V["Mes voyages"]
-    H --> AS["Assistant IA"]
+    H --> V["My trips"]
+    H --> AS["AI assistant"]
     H --> N["Notifications"]
-    H --> P["Profil"]
-    H -.->|"administrateur"| DO["Documents"]
-    DE --> O["Offres et réservation simulée"]
-    V --> R["Réservations et annulation"]
-    V --> I["Itinéraire jour par jour"]
-    V --> B["Calculateur de budget"]
+    H --> P["Profile"]
+    H -.->|"administrator"| DO["Documents"]
+    DE --> O["Offers and simulated booking"]
+    V --> R["Reservations and cancellation"]
+    V --> I["Day-by-day itinerary"]
+    V --> B["Budget calculator"]
 ```
 
-### Cas d’utilisation
+### Use Cases
 
 ```mermaid
 flowchart LR
-    VO["🧳 Voyageur"] --> U1(["Rechercher une destination"])
-    VO --> U2(["Dialoguer avec l’assistant"])
-    VO --> U3(["Réserver ou annuler"])
-    VO --> U4(["Consulter ses voyages"])
-    CO["🧑‍💼 Conseiller"] --> U5(["Suivre les dossiers"])
-    CO --> U6(["Ajuster les capacités"])
-    AD["🛡️ Administrateur"] --> U7(["Importer et réindexer les documents"])
+    VO["🧳 Traveller"] --> U1(["Search for a destination"])
+    VO --> U2(["Chat with the assistant"])
+    VO --> U3(["Book or cancel"])
+    VO --> U4(["View trips"])
+    CO["🧑‍💼 Advisor"] --> U5(["Follow up on traveller files"])
+    CO --> U6(["Adjust capacities"])
+    AD["🛡️ Administrator"] --> U7(["Import and reindex documents"])
 ```
 
-### Réservation via l’assistant
+### Booking through the Assistant
 
-Aucune écriture n’est exécutée sans confirmation.
+No write operation is executed without confirmation.
 
 ```mermaid
 sequenceDiagram
-    actor U as Voyageur
+    actor U as Traveller
     participant F as Frontend
-    participant A as API FastAPI
-    participant G as Agent IA
-    participant M as Serveur MCP
-    participant D as Base de données
-    U->>F: Demande une réservation
-    F->>A: Envoie le message
-    A->>G: Transmet la demande
-    G->>A: Propose une action en attente
-    A-->>F: Résumé et montant
-    F-->>U: Demande de confirmation
-    U->>F: Confirme
+    participant A as FastAPI API
+    participant G as AI agent
+    participant M as MCP server
+    participant D as Database
+    U->>F: Requests a booking
+    F->>A: Sends the message
+    A->>G: Forwards the request
+    G->>A: Proposes a pending action
+    A-->>F: Summary and amount
+    F-->>U: Asks for confirmation
+    U->>F: Confirms
     F->>A: Confirmation
-    A->>M: Appelle gerer_reservation
-    M->>D: Enregistre la réservation
-    A-->>F: Numéro et statut
+    A->>M: Calls gerer_reservation
+    M->>D: Saves the reservation
+    A-->>F: Reference and status
 ```
 
-### Fonctionnalités détaillées
+### Detailed Features
 
-| Page | Détails |
+The interface labels are in French.
+
+| Page | Details |
 |---|---|
-| Connexion | Connexion et création de compte, affichage du mot de passe, accès rapide aux comptes de démonstration |
-| Accueil | Recherche, raccourcis, nombre de dossiers actifs et destinations populaires |
-| Destinations | Recherche par ville ou pays, filtre par pays et par type de séjour (culture, nature, plage, gastronomie, architecture), offres avec badge d’accessibilité |
-| Mes voyages | Onglets À venir, Passés, Annulées, Mon itinéraire et Budget ; frais affichés avant toute annulation |
-| Assistant IA | Historique, suggestions de départ, sources, outils appelés, boutons Confirmer et Refuser, photo de la destination citée |
-| Notifications | Compteur de non lues, marquage individuel ou global, icône selon le type |
-| Profil | Centres d’intérêt, rythme, budget cible et accessibilité |
-| Documents | Import PDF, DOCX, TXT ou MD et réindexation (administrateur) |
+| Sign in | Sign in and sign up, show password, quick access to demo accounts |
+| Home | Search, shortcuts, number of active reservations and popular destinations |
+| Destinations | Search by city or country, filter by country and trip type (culture, nature, beach, gastronomy, architecture), offers with an accessibility badge |
+| My trips | Upcoming, Past, Cancelled, My itinerary and Budget tabs; fees shown before any cancellation |
+| AI assistant | History, starter suggestions, sources, called tools, Confirm and Reject buttons, photo of the mentioned destination |
+| Notifications | Unread counter, mark one or all as read, icon by type |
+| Profile | Interests, travel pace, target budget and accessibility |
+| Documents | PDF, DOCX, TXT or MD import and reindexing (administrator) |
 
-Pour le conseiller et l’administrateur, le bouton **Réserver** devient **Capacité** : il permet d’ajuster les places d’une offre à une date donnée.
+For advisors and administrators, the **Book** button (*Réserver*) becomes **Capacity** (*Capacité*), used to adjust the available places of an offer on a given date.
 
-### Structure du code
+### Code Structure
 
 ```text
 frontend/src/
-├── main.jsx      point d’entrée React
-├── App.jsx       connexion, menu, thème et navigation
-├── pages.jsx     les pages de l’application
-├── api.js        appels HTTP et chargement des données
-├── ui.jsx        composants partagés (chargement, erreurs, icônes)
-├── photos.jsx    photos des destinations
-├── Globe3D.jsx   globe 3D
-└── style.css     thèmes et mise en page responsive
+├── main.jsx      React entry point
+├── App.jsx       sign-in, menu, theme and navigation
+├── pages.jsx     application pages
+├── api.js        HTTP calls and data loading
+├── ui.jsx        shared components (loading, errors, icons)
+├── photos.jsx    destination photos
+├── Globe3D.jsx   3D globe
+└── style.css     themes and responsive layout
 ```
 
 ```mermaid
@@ -119,37 +121,37 @@ flowchart TD
     Pages --> UI["ui.jsx"]
     App --> Api["api.js"]
     Pages --> Api
-    Api -->|"HTTP"| Back["API FastAPI"]
+    Api -->|"HTTP"| Back["FastAPI API"]
 ```
 
-### Communication avec l’API
+### Communication with the API
 
-Tous les appels à l’API passent par `api.js`, qui ajoute le jeton JWT, affiche un message clair si le serveur est injoignable et déconnecte l’utilisateur quand la session expire (code 401).
+All API calls go through `api.js`, which adds the JWT token, displays a clear message if the server is unreachable and signs the user out when the session expires (code 401).
 
-| Écran | Routes utilisées |
+| Screen | Routes used |
 |---|---|
-| Connexion | `/auth/register`, `/auth/login` |
+| Sign in | `/auth/register`, `/auth/login` |
 | Destinations | `/destinations`, `/offers`, `/offers/{id}/availability`, `/reservations` |
-| Mes voyages | `/reservations`, `/itineraries`, `/budget`, annulation et frais |
-| Assistant IA | `/conversations`, `/assistant/chat`, `/assistant/actions/{id}/{decision}` |
+| My trips | `/reservations`, `/itineraries`, `/budget`, cancellation and fees |
+| AI assistant | `/conversations`, `/assistant/chat`, `/assistant/actions/{id}/{decision}` |
 | Notifications | `/notifications`, `/notifications/unread-count`, `/notifications/read-all` |
-| Profil | `/me/preferences` |
+| Profile | `/me/preferences` |
 | Documents | `/documents`, `/documents/reindex` |
 
-L’adresse du backend se configure avec `VITE_API_URL` (par défaut `http://127.0.0.1:8000`).
+The backend address is configured with `VITE_API_URL` (default `http://127.0.0.1:8000`).
 
-### Ergonomie
+### User Experience
 
-- Mode clair et mode sombre, avec choix mémorisé dans le navigateur.
-- Interface adaptée aux écrans moyens et petits.
-- Indicateurs de chargement, messages d’erreur et états vides.
-- Impression ou export PDF de l’itinéraire.
-- Animations désactivées si le système demande de les réduire.
-- Photos locales, complétées par des vignettes Wikipédia, avec un visuel de remplacement en cas d’échec.
+- Light and dark modes, with the choice saved in the browser.
+- Layout adapted to medium and small screens.
+- Loading indicators, error messages and empty states.
+- Itinerary printing or PDF export.
+- Animations disabled when the system asks to reduce motion.
+- Local photos, completed by Wikipedia thumbnails, with a fallback visual if loading fails.
 
-### Installation et lancement
+### Installation and Launch
 
-Prérequis : Node.js 18 ou plus. Lancer d’abord le backend (port 8000), puis dans un second terminal :
+Prerequisite: Node.js 18 or later. Start the backend first (port 8000), then in a second terminal:
 
 ```bash
 cd frontend
@@ -157,14 +159,13 @@ npm install
 npm run dev
 ```
 
-Ouvrir http://localhost:5173.
+Open http://localhost:5173.
 
-### Comptes de démonstration (fictifs)
+### Demo Accounts (fictitious)
 
-Après `python -m scripts.seed` : `anas@demo.ma` (voyageur), `conseiller@demo.ma`, `admin@demo.ma`, mot de passe `Demo1234!`.
+After `python -m scripts.seed`: `anas@demo.ma` (traveller), `conseiller@demo.ma`, `admin@demo.ma`, password `Demo1234!`.
 
-
-
+---
 
 ## 🧩 2. Backend Scope
 
